@@ -1,7 +1,7 @@
-name: focus_loop
-description: A focus timer for deep work sessions.
-publish_to: none
-version: 1.0.0+1
+name: lifespan
+description: Lifespan - a deep, offline life simulator for Android.
+publish_to: 'none'
+version: 2.0.0+1
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  sqflite: ^2.4.1
+  path: ^1.9.0
 
 flutter:
   uses-material-design: true
