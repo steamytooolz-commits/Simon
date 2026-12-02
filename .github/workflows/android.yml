@@ -1,8 +1,6 @@
 name: Build Android APK
 
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -30,9 +28,9 @@ jobs:
 
       - name: Generate Android platform files
         run: |
-          flutter create --platforms=android --project-name focus_loop --org com.focusloop /tmp/scaffold
+          flutter create --platforms=android --project-name lifespan --org com.steamytooolz /tmp/scaffold
           cp -r /tmp/scaffold/android ./android
-          sed -i 's/android:label="focus_loop"/android:label="Focus Loop"/' android/app/src/main/AndroidManifest.xml
+          sed -i 's/android:label="lifespan"/android:label="Lifespan"/' android/app/src/main/AndroidManifest.xml
           printf 'org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g\nandroid.useAndroidX=true\nandroid.enableJetifier=true\n' > android/gradle.properties
 
       - name: Resolve packages
@@ -52,12 +50,12 @@ jobs:
           BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
           "$BUILD_TOOLS/aapt2" dump badging "$APK" | head -n 6
           "$BUILD_TOOLS/apksigner" verify --print-certs "$APK"
-          cp "$APK" focus-loop-1.0.0.apk
+          cp "$APK" lifespan-2.0.0.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: focus-loop-release-apk
+          name: lifespan-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
 
@@ -65,10 +63,10 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: Focus Loop 1.0.0
+          tag_name: v2.0.0
+          name: Lifespan 2.0.0
           body: |
-            Focus Loop 1.0.0 — release APK built by GitHub Actions.
+            Lifespan 2.0.0 - a deep offline life simulator, built by GitHub Actions.
 
             Install on an Android device (Android 7.0 / API 24 or newer).
-          files: focus-loop-1.0.0.apk
+          files: lifespan-2.0.0.apk
